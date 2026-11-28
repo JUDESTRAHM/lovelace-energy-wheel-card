@@ -121,6 +121,8 @@ sections:
 
 8 more ready-made views (living room, bedroom, kitchen, cameras, security, energy, mobile) are in the Home Dashboard Layout Pack ($9): https://dashpack.judestrahm.workers.dev/
 
+Free dashboard guides with copy-paste YAML: https://dashpack.judestrahm.workers.dev/guides/ Related guide: https://dashpack.judestrahm.workers.dev/guides/home-assistant-energy-dashboard-card/
+
 ## Coming from `custom:power-wheel-card`
 
 That card (`gurbyz/power-wheel-card`) has not been updated since 2022. Its open issues include a battery icon that shows twice (#81), a home value that is calculated even when you give a home sensor (#80), no second solar sensor (#78) and no entity for the price (#88). This card is an independent rewrite that keeps the same option names for the common settings, so most configs work after changing the card type:
@@ -163,6 +165,8 @@ This project is not affiliated with the author of that card.
 - [lovelace-light-controls-row](https://github.com/JUDESTRAHM/lovelace-light-controls-row): Home Assistant entities-card row for lights: toggle, brightness, color temperature, color sliders, picker and buttons (HACS custom repository; default listing pending)
 - [lovelace-media-shelf-card](https://github.com/JUDESTRAHM/lovelace-media-shelf-card): Home Assistant card: browse playlists or albums of a media player as a cover grid, pick the speaker, tap to play (HACS custom repository; default listing pending)
 - [lovelace-light-popup-sheet-card](https://github.com/JUDESTRAHM/lovelace-light-popup-sheet-card): Home Assistant light tile that opens a full-screen sheet with a big brightness slider and action buttons. Replaces the unmaintained light-popup-card (HACS custom repository; default listing pending)
+- [Card Gate](https://github.com/JUDESTRAHM/lovelace-card-gate): put any card behind a password or confirm tap.
+- [Radio Picker Card](https://github.com/JUDESTRAHM/lovelace-radio-picker-card): radio station picker.
 
 ## Development
 
