@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8">
+<style>
+:root{--primary-text-color:#e1e1e1;--secondary-text-color:#9b9b9b;--primary-color:#03a9f4;--card-background-color:#1c1c1c;--divider-color:#444;--secondary-background-color:#2a2a2a}
+body{margin:0;padding:24px;background:#111;font-family:Roboto,-apple-system,Helvetica,Arial,sans-serif;width:420px}
+energy-wheel-card{margin-bottom:14px}
+</style>
+<body><energy-wheel-card id="c"></energy-wheel-card><energy-wheel-card id="d"></energy-wheel-card>
+<script>
+// Test harness only: stand-ins for ha-card and ha-icon, which Home Assistant provides.
+customElements.define("ha-card",class extends HTMLElement{constructor(){super();this.style.cssText="display:block;background:#1c1c1c;border-radius:12px;box-shadow:0 2px 6px rgba(0,0,0,.5);color:#e1e1e1"}});
+customElements.define("ha-icon",class extends HTMLElement{connectedCallback(){this.style.cssText="display:inline-block;width:30px;height:30px;border-radius:50%;border:2px solid currentColor;box-sizing:border-box"}});
+</script>
+<script type="module">
+import {mockHass} from "./fixtures.mjs";
+import "../energy-wheel-card.js";
+const h=mockHass();
+h.states["sensor.grid_net"].state="400";
+h.states["sensor.batt_w"].state="500";
+const a=document.getElementById("c"), b=document.getElementById("d");
+a.setConfig({title:"Power now",solar_power_entity:"sensor.solar_kw",grid_power_entity:"sensor.grid_net",battery_power_entity:"sensor.batt_w",battery_soc_entity:"sensor.batt_soc",solar_energy_entity:"sensor.solar_e",grid_energy_consumption_entity:"sensor.grid_e_imp",grid_energy_production_entity:"sensor.grid_e_exp"});
+b.setConfig({title_money:"Energy costs today",solar_power_entity:"sensor.solar_w",grid_power_entity:"sensor.grid_net",solar_energy_entity:"sensor.solar_e",grid_energy_consumption_entity:"sensor.grid_e_imp",grid_energy_production_entity:"sensor.grid_e_exp",energy_consumption_rate:0.3,energy_production_rate:0.1,money_unit:"$",initial_view:"money"});
+a.hass=h; b.hass=h;
+setTimeout(()=>document.title="ready",200);
+</script>
